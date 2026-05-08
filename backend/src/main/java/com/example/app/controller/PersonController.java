@@ -4,6 +4,7 @@ import com.example.app.dto.ApiResponse;
 import com.example.app.dto.PageResponse;
 import com.example.app.dto.PersonDTO;
 import com.example.app.service.PersonService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -47,7 +48,7 @@ public class PersonController {
      * 创建新人员
      */
     @PostMapping
-    public ResponseEntity<ApiResponse<PersonDTO>> createPerson(@RequestBody PersonDTO dto) {
+    public ResponseEntity<ApiResponse<PersonDTO>> createPerson(@Valid @RequestBody PersonDTO dto) {
         PersonDTO created = personService.createPerson(dto);
         return ResponseEntity.ok(ApiResponse.success("创建成功", created));
     }
@@ -56,7 +57,7 @@ public class PersonController {
      * 更新人员信息
      */
     @PutMapping("/{id}")
-    public ResponseEntity<ApiResponse<PersonDTO>> updatePerson(@PathVariable Long id, @RequestBody PersonDTO dto) {
+    public ResponseEntity<ApiResponse<PersonDTO>> updatePerson(@PathVariable Long id, @Valid @RequestBody PersonDTO dto) {
         PersonDTO updated = personService.updatePerson(id, dto);
         return ResponseEntity.ok(ApiResponse.success("更新成功", updated));
     }
