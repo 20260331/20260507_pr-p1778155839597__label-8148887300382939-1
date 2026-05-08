@@ -1,0 +1,10 @@
+com\example\app\config\CorsConfig.class
+com\example\app\controller\PersonController.class
+com\example\app\repository\PersonRepository.class
+com\example\app\Application.class
+com\example\app\dto\PageResponse.class
+com\example\app\dto\PersonDTO.class
+com\example\app\dto\ApiResponse.class
+com\example\app\service\PersonService.class
+com\example\app\entity\Person.class
+com\example\app\exception\GlobalExceptionHandler.class
